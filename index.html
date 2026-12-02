@@ -1157,7 +1157,100 @@
             .cookie-banner { left: 16px; right: 16px; bottom: 85px; max-width: none; }
             .recaptcha-wrapper { justify-content: center; }
         }
-    </style>
+    
+        /* Luina Studio: sade, kurumsal ve erişilebilir görsel dil */
+        :root {
+            --emerald-dark: #142d25;
+            --emerald-mid: #1d4637;
+            --emerald-bright: #27745a;
+            --gold-accent: #b58a3a;
+            --cream-bg: #f7f8f6;
+            --glass-bg: #ffffff;
+            --glass-bg-hover: #ffffff;
+            --glass-border: #e5e9e5;
+            --glass-shadow: 0 8px 28px rgba(18, 38, 30, .055);
+            --glass-shadow-hover: 0 12px 34px rgba(18, 38, 30, .09);
+            --text-main: #18231e;
+            --text-secondary: #5e6963;
+        }
+        html { scroll-behavior: smooth; }
+        body { background: #f7f8f6; }
+        .liquid-bg, .particles-layer, .scroll-progress { display: none !important; }
+        .site-header {
+            background: rgba(255,255,255,.97);
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            border-bottom: 1px solid #e6eae6;
+            box-shadow: 0 2px 12px rgba(20,45,37,.035);
+        }
+        .studio-badge, .hero-primary-btn, .store-badge, .submit-btn {
+            background: #183d30;
+            box-shadow: none;
+        }
+        .hero h2 span, .stat-number {
+            background: none;
+            -webkit-background-clip: initial;
+            -webkit-text-fill-color: #245c45;
+            animation: none;
+        }
+        .hero-badge, .stat-item, .app-card.featured-card, .sim-controls,
+        .f-card, .info-card, .info-card.scroll-card, .gunun-duasi-card,
+        .white-prayer-section, .dhikr-mini-card {
+            background: #fff;
+            border: 1px solid #e6eae6;
+            box-shadow: 0 5px 22px rgba(20,45,37,.045);
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+        .icon-ring-anim { background: #e8eee9; animation: none; box-shadow: none; }
+        .scroll-card, .scroll-card.is-visible {
+            opacity: 1;
+            transform: none;
+            transition: box-shadow .2s ease, border-color .2s ease;
+            will-change: auto;
+        }
+        .glow-card::before, .ripple-wave { display: none !important; }
+        .f-card:hover, .stat-item:hover, .hero-primary-btn:hover,
+        .hero-secondary-btn:hover, .store-badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 24px rgba(20,45,37,.08);
+        }
+        .status-pill { background: #edf3ef; border-color: #dce8df; color: #285b43; }
+        .status-dot { animation: none; box-shadow: none; }
+        .modal-card { border: 1px solid #e5e9e5; box-shadow: 0 24px 80px rgba(10,25,18,.22); }
+        .modal-header { background: #f6f8f6; }
+        .policy-eyebrow {
+            color: #53715f;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .12em;
+            margin-bottom: 8px;
+        }
+        .policy-document { color: #29342e; }
+        .policy-document h4 {
+            color: #193d2e;
+            font-size: 16px;
+            margin: 24px 0 9px;
+        }
+        .policy-document p, .policy-document li {
+            font-size: 14px;
+            line-height: 1.75;
+        }
+        .policy-document ul { padding-left: 22px; margin: 8px 0 16px; }
+        .policy-document li { margin: 7px 0; }
+        .policy-document a { color: #205b42; text-decoration: underline; text-underline-offset: 3px; }
+        .footer-links { row-gap: 12px; }
+        .footer-link-btn { color: #315b46; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+
+</style>
 </head>
 <body>
 
@@ -1668,7 +1761,8 @@
         <footer>
             <p>&copy; 2026 Luina Apps Studio. Tüm hakları saklıdır.</p>
             <div class="footer-links">
-                <button type="button" class="footer-link-btn" onclick="openModal('privacy')">Gizlilik Politikası</button>
+                <button type="button" class="footer-link-btn" onclick="openModal('privacy')">Aynur Gizlilik Politikası</button>
+                <a class="footer-link-btn" href="#gizlilik-politikasi">WakeWords Gizlilik Politikası</a>
                 <button type="button" class="footer-link-btn" onclick="openModal('kvkk')">KVKK Aydınlatma Metni</button>
                 <button type="button" class="footer-link-btn" onclick="openModal('terms')">Kullanım Koşulları</button>
             </div>
@@ -1747,6 +1841,68 @@
 
                     <h4>5. Çocukların Gizliliği</h4>
                     <p>Hizmetlerimiz 13 yaşın altındaki çocuklardan bilerek kişisel veri toplamaz. Ebeveynler, çocuklarına ait bir verinin paylaşıldığını düşünüyorsa <strong>info@luinastudio.com.tr</strong> üzerinden silme talebinde bulunabilir.</p>
+                </div>
+            </div>
+
+            <!-- WakeWords Google Play Gizlilik Politikası -->
+            <div id="modalWakeWordsPrivacy" style="display:none;">
+                <div class="modal-header">
+                    <p class="policy-eyebrow">LUINA STUDIO • WAKEWORDS</p>
+                    <h3>WakeWords Gizlilik Politikası</h3>
+                    <p>Son güncelleme: 2 Aralık 2026</p>
+                </div>
+                <div class="modal-content-body policy-document">
+                    <p><strong>Bu politika WakeWords</strong> adlı İngilizce öğrenme ve akıllı alarm Android uygulaması için hazırlanmıştır. Uygulamanın geliştiricisi Luina Apps Studio'dur. Bu metin, uygulamanın mevcut özellikleri ve kullanılan hizmetler esas alınarak okunmalıdır. Yeni bir SDK veya veri işleme özelliği eklenirse bu politika ve Google Play Veri Güvenliği beyanı yayın öncesinde güncellenecektir.</p>
+
+                    <h4>1. İşlenen bilgiler</h4>
+                    <ul>
+                        <li><strong>Hesap ve profil bilgileri:</strong> Uygulamada hesap oluşturma veya oturum açma özelliği kullanıldığında, kimlik doğrulama için gerekli hesap tanımlayıcıları ve kullanıcının oluşturduğu profil bilgileri işlenebilir. Kullanıcı adı, profil görseli veya e-posta gibi alanlar yalnızca uygulamada ilgili alan etkinse alınır.</li>
+                        <li><strong>Öğrenme ve uygulama verileri:</strong> İngilizce quiz sonuçları, doğru cevaplar, öğrenme istatistikleri, XP puanları, lig sıralaması, başarımlar ve arkadaşlık özelliklerinin çalışması için oluşturduğunuz kullanıcı adı/arkadaşlık kayıtları işlenebilir.</li>
+                        <li><strong>Alarm bilgileri:</strong> Kurduğunuz alarm saatleri, alarm tercihleri ve alarmın çalışması için gerekli ayarlar cihazda ve senkronizasyon özelliği kullanılıyorsa hesabınızla ilişkili sunucu kayıtlarında tutulabilir.</li>
+                        <li><strong>Satın alma bilgileri:</strong> Pro aboneliği kullanıma sunulduğunda satın alma ve abonelik durumu Google Play tarafından yönetilir. Ödeme kartı bilgileri Luina Apps Studio tarafından alınmaz; ödeme işlemleri Google Play tarafından gerçekleştirilir. Abonelik yetkisini doğrulamak için gerekli satın alma durumu ve teknik doğrulama bilgileri işlenebilir.</li>
+                        <li><strong>Teknik kayıtlar:</strong> Hizmetin güvenliği, hata ayıklama ve kötüye kullanımın önlenmesi için uygulama sürümü, cihaz/işletim sistemi bilgileri ve sunucu erişim kayıtları hizmet sağlayıcılar tarafından işlenebilir.</li>
+                    </ul>
+
+                    <h4>2. Verilerin kullanım amaçları</h4>
+                    <ul>
+                        <li>Alarm kurma, alarmı çalıştırma ve alarm görevlerini sunma.</li>
+                        <li>İngilizce öğrenme, quiz sonuçlarını ve ilerlemeyi kaydetme.</li>
+                        <li>XP, lig, başarımlar ve arkadaşlık özelliklerini sağlama.</li>
+                        <li>Hesap oturumunu ve cihazlar arası senkronizasyonu yönetme.</li>
+                        <li>Pro abonelik durumunu kontrol etme ve satın alma işlemlerini doğrulama.</li>
+                        <li>Uygulama güvenliğini sağlama, hataları inceleme ve destek taleplerini yanıtlama.</li>
+                    </ul>
+
+                    <h4>3. Üçüncü taraf hizmetler ve veri paylaşımı</h4>
+                    <p>WakeWords, hesap ve uygulama verilerinin saklanması/senkronizasyonu için Supabase altyapısını kullanabilir. Bu durumda ilgili veriler, uygulamanın çalışmasını sağlamak amacıyla Supabase sunucularında işlenir. Supabase'in gizlilik bilgilerine <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">supabase.com/privacy</a> adresinden ulaşabilirsiniz.</p>
+                    <p>Uygulama içi satın almalar Google Play Billing üzerinden yürütülür. Google'ın gizlilik bilgilerine <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Gizlilik Politikası</a> üzerinden ulaşabilirsiniz.</p>
+                    <p>Kişisel veriler reklam amacıyla satılmaz. Uygulamaya ileride reklam, analiz veya hata raporlama SDK'sı eklenirse bu bölüm ve Google Play Veri Güvenliği beyanı, kullanılan gerçek SDK'lara göre güncellenecektir. Bir SDK'nın bu metinde anılması, henüz uygulamaya entegre edildiği anlamına gelmez.</p>
+
+                    <h4>4. İzinler ve cihaz özellikleri</h4>
+                    <ul>
+                        <li><strong>Bildirim izni:</strong> Alarm ve uygulama bildirimlerini göstermek için kullanılabilir.</li>
+                        <li><strong>Kesin alarm izni:</strong> Kullanıcının belirlediği saatte alarmı zamanlamak için Android'in kesin alarm özelliği kullanılabilir.</li>
+                        <li><strong>Kilit ekranında gösterim / ekranı açma:</strong> Alarm arayüzünün alarm zamanı geldiğinde görünmesi için Android'in ilgili sistem özellikleri kullanılabilir.</li>
+                        <li><strong>Ses ve titreşim:</strong> Alarmı kullanıcıya duyurmak ve bildirmek için cihazın ses/titreşim özellikleri kullanılır.</li>
+                    </ul>
+                    <p>Bu izinler alarm işlevini yerine getirmek içindir. WakeWords, bu işlevler için konum, rehber veya mikrofon kaydı talep etmez. Uygulamanın ileride izin kapsamı değişirse bu metin güncellenecektir.</p>
+
+                    <h4>5. Verilerin saklanması ve güvenliği</h4>
+                    <p>Veriler, uygulama özelliklerinin sunulması için gerekli olduğu süre boyunca cihazda veya ilgili hizmet sağlayıcıların sistemlerinde saklanır. Ağ üzerinden aktarılan veriler, hizmet sağlayıcının desteklediği güvenli bağlantı yöntemleriyle iletilir. Hesap ve veritabanı erişimleri yetkilendirme kurallarıyla sınırlandırılmalıdır. İnternet üzerinden hiçbir aktarım veya depolama yöntemi mutlak güvenlik garantisi vermez.</p>
+
+                    <h4>6. Verilerin silinmesi ve hesap silme talebi</h4>
+                    <p>Hesabınızın veya sunucuda tutulan WakeWords verilerinizin silinmesini istemek için <a href="mailto:info@luinastudio.com.tr?subject=WakeWords%20Veri%20Silme%20Talebi">info@luinastudio.com.tr</a> adresine “WakeWords Veri Silme Talebi” konusuyla e-posta gönderebilirsiniz. Talebinizde hesabınızla ilişkilendirilebilecek kullanıcı adını belirtin; parolanızı göndermeyin. Talep, kimlik doğrulaması ve yürürlükteki yasal saklama yükümlülükleri dikkate alınarak değerlendirilir.</p>
+                    <p>Uygulamayı cihazdan kaldırmak, sunucu tarafında bir hesap oluşturulmuşsa hesabı ve sunucu kayıtlarını tek başına silmeyebilir. Bu nedenle sunucu verilerinin silinmesi için ayrıca talepte bulunmanız gerekir.</p>
+
+                    <h4>7. Çocukların gizliliği</h4>
+                    <p>WakeWords, yürürlükteki yaş ve çocuk güvenliği gerekliliklerine uygun şekilde kullanılmalıdır. Ebeveyn veya yasal temsilci, bir çocuğa ait kişisel verinin uygun olmayan şekilde işlendiğini düşünüyorsa yukarıdaki e-posta adresinden bizimle iletişime geçebilir.</p>
+
+                    <h4>8. Politika değişiklikleri</h4>
+                    <p>Uygulama özellikleri, kullanılan hizmetler veya yasal gereklilikler değiştiğinde bu politika güncellenebilir. Güncel metin bu adreste yayımlanır. Önemli değişikliklerde uygulama içinden veya uygun başka bir kanaldan bilgilendirme yapılabilir.</p>
+
+                    <h4>9. İletişim</h4>
+                    <p>Gizlilik ve kişisel verilerle ilgili sorularınız için:</p>
+                    <p><strong>Luina Apps Studio</strong><br>E-posta: <a href="mailto:info@luinastudio.com.tr">info@luinastudio.com.tr</a><br>Web: <a href="https://luinastudio.com.tr/">luinastudio.com.tr</a></p>
                 </div>
             </div>
 
@@ -2369,6 +2525,7 @@
             const overlay = document.getElementById('mainModalOverlay');
             document.getElementById('modalThankYou').style.display = type === 'thankyou' ? 'block' : 'none';
             document.getElementById('modalPrivacy').style.display = type === 'privacy' ? 'block' : 'none';
+            document.getElementById('modalWakeWordsPrivacy').style.display = type === 'wakewords-privacy' ? 'block' : 'none';
             document.getElementById('modalKvkk').style.display = type === 'kvkk' ? 'block' : 'none';
             document.getElementById('modalTerms').style.display = type === 'terms' ? 'block' : 'none';
             overlay.classList.add('active');
@@ -2426,6 +2583,7 @@
 
             const h = window.location.hash;
             if (h === '#gizlilik') openModal('privacy');
+            if (h === '#gizlilik-politikasi') openModal('wakewords-privacy');
             if (h === '#kvkk') openModal('kvkk');
             if (h === '#kosullar') openModal('terms');
 
