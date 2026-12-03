@@ -57,12 +57,31 @@ p{margin-bottom:18px}
 .desktop-nav a{transition:color .2s}
 .desktop-nav a:hover,.footer a:hover{color:var(--orange)}
 .header-cta{min-height:48px;padding:0 21px;font-size:14px}
-.menu-toggle{display:none;width:54px;height:54px;border:1px solid var(--line);border-radius:17px;background:#fff;font-size:25px;cursor:pointer}
-.mobile-menu{display:none;position:fixed;inset:104px 0 0;background:#fff;z-index:79;padding:20px 28px 120px;overflow:auto}
-.mobile-menu.open{display:flex;flex-direction:column}
-.mobile-menu>a{padding:16px 3px;border-bottom:1px solid #eee;font-size:20px;font-weight:700}
-.mobile-menu .mobile-actions{display:flex;gap:10px;margin-top:25px}
-.mobile-menu .btn{flex:1;padding:0 10px;font-size:15px}
+.menu-toggle{display:none;position:relative;z-index:102;width:52px;height:52px;border:1px solid rgba(31,26,21,.1);border-radius:18px;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);box-shadow:0 8px 24px rgba(32,24,16,.07);cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s}
+.menu-toggle:active{transform:scale(.92)}
+.menu-icon{width:21px;height:16px;display:flex;flex-direction:column;justify-content:space-between;margin:auto}
+.menu-icon i{height:2px;width:21px;border-radius:9px;background:#211b16;display:block;transform-origin:center;transition:transform .42s cubic-bezier(.2,.85,.25,1),width .3s,background .3s}
+.menu-icon i:last-child{width:14px;margin-left:auto}
+.menu-toggle[aria-expanded="true"]{background:#211b16;border-color:#211b16}
+.menu-toggle[aria-expanded="true"] .menu-icon i{background:#fff}
+.menu-toggle[aria-expanded="true"] .menu-icon i:first-child{transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] .menu-icon i:last-child{width:21px;transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:flex;visibility:hidden;pointer-events:none;opacity:0;position:fixed;inset:88px 0 0;z-index:79;padding:clamp(26px,5vh,54px) clamp(24px,7vw,76px) calc(34px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;flex-direction:column;background:radial-gradient(ellipse at 88% 8%,rgba(255,116,23,.16),transparent 36%),radial-gradient(ellipse at 5% 88%,rgba(255,180,100,.13),transparent 34%),linear-gradient(145deg,#fffdf9 0%,#f7f2ea 55%,#fff 100%);border-top:1px solid rgba(30,24,18,.08);box-shadow:0 28px 70px rgba(23,18,13,.16);clip-path:inset(0 0 100% 0 round 0 0 28px 28px);transform:translateY(-14px);transition:opacity .35s ease,transform .55s cubic-bezier(.2,.8,.2,1),clip-path .65s cubic-bezier(.2,.8,.2,1),visibility .65s;isolation:isolate}
+.mobile-menu:before{content:"LUINA STUDIO";position:absolute;right:-.04em;bottom:-.2em;z-index:-1;font-size:clamp(76px,18vw,220px);font-weight:950;letter-spacing:-.09em;line-height:1;color:rgba(40,30,20,.035);white-space:nowrap;pointer-events:none}
+.mobile-menu.open{visibility:visible;pointer-events:auto;opacity:1;clip-path:inset(0 0 0 0 round 0);transform:translateY(0)}
+.mobile-menu>a{position:relative;display:flex;align-items:center;gap:18px;padding:clamp(11px,2vh,19px) 4px;border-bottom:1px solid rgba(48,38,28,.11);font-size:clamp(21px,4.5vw,31px);font-weight:780;letter-spacing:-.045em;color:#211b16;transform:translateY(18px);opacity:0;transition:color .25s,transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.mobile-menu>a:before{counter-increment:mobile-nav;content:"0" counter(mobile-nav);font-size:11px;letter-spacing:.08em;color:#b16a38;font-weight:800;min-width:24px}
+.mobile-menu>a:after{content:"↗";margin-left:auto;color:#d66a22;font-size:18px;opacity:0;transform:translate(-7px,7px);transition:opacity .25s,transform .25s}
+.mobile-menu>a:hover{color:#d65d0b}
+.mobile-menu>a:hover:after{opacity:1;transform:translate(0,0)}
+.mobile-menu.open>a{transform:translateY(0);opacity:1}
+.mobile-menu.open>a:nth-of-type(1){transition-delay:.07s}.mobile-menu.open>a:nth-of-type(2){transition-delay:.11s}.mobile-menu.open>a:nth-of-type(3){transition-delay:.15s}.mobile-menu.open>a:nth-of-type(4){transition-delay:.19s}.mobile-menu.open>a:nth-of-type(5){transition-delay:.23s}.mobile-menu.open>a:nth-of-type(6){transition-delay:.27s}.mobile-menu.open>a:nth-of-type(7){transition-delay:.31s}.mobile-menu.open>a:nth-of-type(8){transition-delay:.35s}.mobile-menu.open>a:nth-of-type(9){transition-delay:.39s}
+.mobile-menu{counter-reset:mobile-nav}
+.mobile-menu .mobile-actions{display:flex;gap:12px;margin-top:clamp(22px,4vh,38px);opacity:0;transform:translateY(12px);transition:opacity .4s .4s,transform .45s .4s}
+.mobile-menu.open .mobile-actions{opacity:1;transform:translateY(0)}
+.mobile-menu .btn{flex:1;min-height:54px;padding:0 16px;font-size:15px;justify-content:center}
+@media(max-width:780px){.mobile-menu{inset:88px 0 0}}
+@media(prefers-reduced-motion:reduce){.mobile-menu,.mobile-menu>a,.mobile-menu .mobile-actions,.menu-icon i{transition:none!important}.mobile-menu>a{opacity:1;transform:none}}
 .hero{padding:105px 0 92px;position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;right:-180px;top:20px;width:650px;height:650px;pointer-events:none;background:radial-gradient(circle,#ff74171d 0,transparent 68%)}
 .hero:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#b9a994 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(90deg,transparent 35%,#000 100%)}
@@ -253,8 +272,36 @@ body{background-image:radial-gradient(ellipse at 8% 8%,#ff8a3510,transparent 34%
 @keyframes orbitPulse{0%,100%{transform:scale(.92);opacity:.45}50%{transform:scale(1.08);opacity:.9}}
 @media(prefers-reduced-motion:reduce){.hero h1 .accent{animation:none;background-position:0 50%}.hero-visual:after{animation:none}.btn:after{display:none}}
 
+
+/* Premium interaction layer */
+:root{--scroll-progress:0%}
+body:before{content:"";position:fixed;z-index:200;top:0;left:0;width:var(--scroll-progress);height:3px;background:linear-gradient(90deg,#ff7417,#ffb36f);box-shadow:0 0 14px #ff741766;pointer-events:none}
+::selection{background:#ff741733;color:#21150d}
+.site-header{transition:box-shadow .25s,background .25s}
+.site-header.scrolled{box-shadow:0 12px 35px #21150d0b;background:#fbf8f1f5}
+.btn:active{transform:translateY(0) scale(.985)}
+.service-card,.project-card,.blog-card,.info-card,.feature,.step{transition:transform .3s cubic-bezier(.2,.75,.25,1),box-shadow .3s,border-color .3s}
+.service-card:hover,.project-card:hover,.blog-card:hover,.info-card:hover,.feature:hover{border-color:#f3c39e;box-shadow:0 24px 60px #2b1b0d12}
+input,textarea,select{transition:border-color .2s,box-shadow .2s,background .2s}
+input:focus,textarea:focus,select:focus{border-color:#ff9a55!important;box-shadow:0 0 0 4px #ff741719!important}
+.luina-modal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:22px;opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
+.luina-modal.open{opacity:1;visibility:visible}
+.luina-modal-backdrop{position:absolute;inset:0;background:#100e0ccc;backdrop-filter:blur(9px)}
+.luina-modal-panel{position:relative;width:min(100%,480px);padding:42px 34px 34px;background:#fffdf9;border:1px solid #ffffff70;border-radius:30px;box-shadow:0 35px 110px #0005;text-align:center;transform:translateY(18px) scale(.98);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.luina-modal.open .luina-modal-panel{transform:translateY(0) scale(1)}
+.luina-modal-close{position:absolute;right:16px;top:14px;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:27px;line-height:1;cursor:pointer}
+.luina-modal-symbol{width:76px;height:76px;margin:0 auto 22px;display:grid;place-items:center;border-radius:25px;background:#eaf6ee;color:#21834b;font-size:38px;font-weight:900}
+.luina-modal-panel.is-error .luina-modal-symbol{background:#fff0eb;color:#b42318}
+.luina-modal-panel .eyebrow{justify-content:center;font-size:11px;letter-spacing:.2em}
+.luina-modal-panel .eyebrow:before{display:none}
+.luina-modal-panel h2{font-size:clamp(28px,5vw,38px);margin:14px 0 12px}
+.luina-modal-panel p{color:#706b64;line-height:1.7;margin:0 auto 25px;max-width:370px;overflow-wrap:anywhere}
+.luina-modal-panel .btn{min-width:160px;min-height:54px}
+.back-to-top{position:fixed;right:22px;bottom:105px;z-index:75;width:52px;height:52px;border:1px solid #e5e0d7;border-radius:18px;background:#fff;color:#211d18;font-size:24px;font-weight:800;box-shadow:0 12px 35px #21150d18;opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s;cursor:pointer}
+.back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
+@media(max-width:650px){.luina-modal-panel{padding:38px 23px 26px;border-radius:25px}.back-to-top{right:14px;bottom:94px;width:46px;height:46px;border-radius:15px}.sticky-actions .btn{min-width:0;flex:1}}
+@media(prefers-reduced-motion:reduce){.luina-modal,.luina-modal-panel,.back-to-top{transition:none!important}}
 </style>
-  <script src="https://www.google.com/recaptcha/api.js?hl=tr" async defer></script>
 </head>
 <body>
 <a class="skip" href="#mainContent">İçeriğe geç</a>
@@ -268,7 +315,9 @@ body{background-image:radial-gradient(ellipse at 8% 8%,#ff8a3510,transparent 34%
    <a href="#home">Ana Sayfa</a><a href="#about">Hakkımızda</a><a href="#services">Hizmetler</a><a href="#process">Süreç</a><a href="#projects">Projeler</a><a href="#blog">Blog</a><a href="#contact">İletişim</a>
   </nav>
   <a class="btn btn-primary header-cta" href="#contact">Projenizi Konuşalım <span>↗</span></a>
-  <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobileMenu">
+   <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+  </button>
  </div>
 </header>
 <nav class="mobile-menu" id="mobileMenu" aria-label="Mobil menü">
@@ -412,7 +461,6 @@ body{background-image:radial-gradient(ellipse at 8% 8%,#ff8a3510,transparent 34%
      <div class="field full"><label for="message">Proje detayları *</label><textarea id="message" name="message" required placeholder="Ne geliştirmek istiyorsunuz? İhtiyaçlarınızı ve beklentilerinizi anlatın..."></textarea></div>
     </div>
     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;opacity:0">
-    <div class="recaptcha-wrapper" style="margin:18px 0;overflow:hidden"><div class="g-recaptcha" data-sitekey="6LcvLCwuAAAAAGRhl51fMSzPhEP6LlDggX0qwe4n"></div></div>
     <label class="consent"><input type="checkbox" id="consent" name="kvkk_consent" value="on" required><span><a href="#kvkk"><u>KVKK Aydınlatma Metni</u></a> hakkında bilgilendirildim ve talebimin yanıtlanması amacıyla iletişim bilgilerimin kullanılmasını istiyorum. Bu kutu pazarlama izni anlamına gelmez.</span></label>
     <button class="btn btn-primary" type="submit">Talebi İlet <span>→</span></button>
     <p class="note">Form gönderildiğinde talebiniz güvenli form altyapısı üzerinden iletilir. Başarılı gönderimde ekranda onay mesajı gösterilir.</p>
@@ -423,7 +471,7 @@ body{background-image:radial-gradient(ellipse at 8% 8%,#ff8a3510,transparent 34%
 </section>
 </main>
 
-<section class="legal" id="privacy"><div class="container legal-content"><a class="back-home" href="#home">← Ana sayfaya dön</a><div class="eyebrow">Yasal Bilgilendirme</div><h2>Gizlilik Politikası</h2><p><b>Son güncelleme:</b> 4 Aralık 2026</p><p>Bu politika, Luina Studio web sitesi ile Luina Studio tarafından geliştirilen WakeWords uygulaması kapsamında kişisel verilerin nasıl işlenebileceğini açıklar. Uygulama özellikleri ve kullanılan hizmetler zaman içinde değişebileceğinden, aşağıdaki açıklamalar gerçek sürüm ve yapılandırmayla birlikte değerlendirilmelidir.</p><h3>1. Veri sorumlusu ve iletişim</h3><p>İşletme/marka adı: Luina Studio. İletişim ve kişisel veri başvuruları için <a href="mailto:info@luinastudio.com.tr">info@luinastudio.com.tr</a> adresinden iletişime geçebilirsiniz.</p><h3>2. Web sitesi kapsamında işlenebilecek veriler</h3><p>İletişim formu kullanıldığında ad-soyad, firma bilgisi, e-posta, hizmet tercihi, bütçe tercihi ve proje açıklaması işlenebilir. Form güvenliği için reCAPTCHA ve Formspree altyapısı kullanılmaktadır; bu hizmetler form gönderimi sırasında teknik verileri kendi hizmet koşulları ve gizlilik açıklamaları kapsamında işleyebilir. Barındırma altyapısına bağlı olarak IP adresi, cihaz/tarayıcı bilgisi ve güvenlik günlükleri oluşabilir.</p><h3 id="wakewords-privacy">3. WakeWords Android uygulaması</h3><p><b>WakeWords</b> (Android paket adı: <code>com.wakewords.app</code>), İngilizce öğrenmeyi alarm deneyimiyle birleştiren bir mobil uygulamadır. Uygulamanın kullanılmasına bağlı olarak aşağıdaki veri kategorileri işlenebilir:</p><ul><li><b>Hesap ve oturum bilgileri:</b> E-posta adresi, kullanıcı adı ve kimlik doğrulama/oturum bilgileri. Giriş e-posta-parola veya desteklenen kullanıcı adı giriş akışıyla yapılabilir; parolanın kendisi uygulama geliştiricisi tarafından okunabilir biçimde görüntülenmek üzere tutulmaz.</li><li><b>Profil ve öğrenme verileri:</b> Kullanıcı adı, öğrenme seviyesi/tercihleri, öğrenme ilerlemesi, XP/puan, seri veya istatistikler ve liderlik tablosunda gösterilmesi amaçlanan profil bilgileri.</li><li><b>Alarm ve uygulama tercihleri:</b> Kullanıcının oluşturduğu alarm saatleri, alarm etkinlik tercihleri ve uygulamanın temel işlevlerini çalıştırmak için cihazda saklanan ayarlar.</li><li><b>Satın alma bilgileri:</b> Pro aboneliği veya tek seferlik Pro satın alımının durumunu doğrulamak, geri yüklemek ve uygulama özelliklerini sunmak için Google Play Billing üzerinden sağlanan satın alma/abonelik durumu bilgileri. Ödeme kartı bilgileri Luina Studio tarafından doğrudan alınmaz; ödeme işlemi Google Play tarafından yürütülür.</li><li><b>Teknik ve tanılama verileri:</b> Uygulama kararlılığı, oturum ve güvenlik işlemleri için hizmet altyapısının üretebildiği sınırlı teknik kayıtlar. Gerçek sürümde kullanılan tanılama/analitik araçları varsa sağlayıcıları ve kapsamları ayrıca açıklanmalıdır.</li></ul><h3>4. WakeWords izinleri ve cihaz erişimi</h3><p>Alarm işlevi için Android'in alarm/zamanlama ve bildirim mekanizmaları; cihazın işletim sistemi sürümüne ve uygulama yapılandırmasına bağlı olarak kesin alarm, bildirim, tam ekran alarm bildirimi veya yeniden başlatma sonrası alarmı geri kurma izinleri kullanılabilir. Bu izinler alarmı planlamak ve kullanıcıya zamanında göstermek amacıyla kullanılır. Uygulama, bu izinleri temel işlevleri dışında kullanmamalıdır. İzinleri cihaz ayarlarından yönetebilirsiniz; izinlerin kapatılması alarm işlevini sınırlayabilir.</p><h3>5. WakeWords altyapısı ve üçüncü taraf hizmetler</h3><p>WakeWords hesap, profil ve öğrenme verileri için Supabase tabanlı arka uç hizmetlerinden yararlanır. Bu kapsamda ilgili veriler, uygulamanın çalışması için Supabase altyapısında işlenebilir ve hizmetin altyapısına bağlı olarak yurt dışında bulunan sunucularda saklanabilir. Uygulama içi satın alma ve abonelik işlemleri Google Play Billing üzerinden yürütülür. Kullanılan hizmetlerin güncel alt işleyenleri, sunucu bölgeleri ve uluslararası aktarım mekanizmaları yayın öncesinde ilgili sağlayıcı belgeleriyle doğrulanmalıdır.</p><h3>6. Verilerin kullanım amaçları</h3><p>Veriler; hesap oluşturma ve oturum açma, alarm ve öğrenme özelliklerini sunma, ilerlemeyi cihazlar/oturumlar arasında senkronize etme (bu özellik etkinse), liderlik tablosunu çalıştırma, Pro erişimini yönetme, destek taleplerini yanıtlama, kötüye kullanımı önleme ve bilgi güvenliğini sağlama amaçlarıyla işlenebilir.</p><h3>7. Saklama, güvenlik ve hesap silme</h3><p>Veriler, ilgili özelliğin sunulması için gerekli süre boyunca ve hukuki yükümlülükler saklı kalmak üzere tutulmalıdır. Hesap silme veya kişisel veri talebi için uygulama içindeki mevcut hesap seçeneklerini kullanabilir ya da <a href="mailto:info@luinastudio.com.tr">info@luinastudio.com.tr</a> adresine kayıtlı e-posta adresinizden başvurabilirsiniz. Talebin doğrulanmasının ardından, silinmesi gereken hesap ve ilişkili veriler uygulanabilir yasal saklama yükümlülükleri saklı kalmak üzere silinir veya anonimleştirilir. Yedeklerdeki silinme, yedekleme döngüsüne göre gecikebilir.</p><h3>8. Çocukların gizliliği</h3><p>WakeWords'un hedef kitlesi ve yaş sınırı Google Play mağaza sayfasında belirtilen sınıflandırmaya göre değerlendirilmelidir. Ebeveyn/veli onayı gerektiren durumlarda ilgili mevzuata ve mağaza kurallarına uygun süreçler uygulanmalıdır. Çocuklardan bilerek gereğinden fazla kişisel veri toplanması amaçlanmaz.</p><h3>9. Hukuki sebepler ve veri aktarımı</h3><p>Veri kategorisine göre sözleşmenin kurulması veya ifası, hukuki yükümlülük, meşru menfaat ve gerektiğinde açık rıza hukuki sebeplerine dayanılabilir. Veriler; barındırma, kimlik doğrulama, form, uygulama mağazası ve ödeme hizmeti sağlayıcılarına, gerekli şartlar ve güvenlik önlemleri çerçevesinde aktarılabilir. Yurt dışına aktarım varsa KVKK'nın ilgili hükümlerine uygun mekanizma kurulmalıdır.</p><h3>10. Çerezler ve site tercihleri</h3><p>Web sitesi, temel tercihleri hatırlamak için yerel depolama kullanabilir. Analitik veya reklam çerezleri ancak gerekli bilgilendirme ve tercih mekanizması kurulduğunda etkinleştirilmelidir. WakeWords uygulamasının cihaz içi tercihleri, web sitesi çerezlerinden ayrı olarak değerlendirilir.</p><h3>11. İlgili kişi hakları</h3><p>KVKK kapsamındaki haklarınızı kullanmak için <a href="mailto:info@luinastudio.com.tr">info@luinastudio.com.tr</a> üzerinden başvurabilirsiniz. Başvuru usulü ve veri sorumlusu kimliği, yayın öncesinde gerçek işletme bilgileriyle tamamlanmalıdır.</p></div></section>
+<section class="legal" id="privacy"><div class="container legal-content"><a class="back-home" href="#home">← Ana sayfaya dön</a><div class="eyebrow">Yasal Bilgilendirme</div><h2>Gizlilik Politikası</h2><p><b>Son güncelleme:</b> 4 Aralık 2026</p><p>Bu politika, Luina Studio web sitesi ile Luina Studio tarafından geliştirilen WakeWords uygulaması kapsamında kişisel verilerin nasıl işlenebileceğini açıklar. Uygulama özellikleri ve kullanılan hizmetler zaman içinde değişebileceğinden, aşağıdaki açıklamalar gerçek sürüm ve yapılandırmayla birlikte değerlendirilmelidir.</p><h3>1. Veri sorumlusu ve iletişim</h3><p>İşletme/marka adı: Luina Studio. İletişim ve kişisel veri başvuruları için <a href="mailto:info@luinastudio.com.tr">info@luinastudio.com.tr</a> adresinden iletişime geçebilirsiniz.</p><h3>2. Web sitesi kapsamında işlenebilecek veriler</h3><p>İletişim formu kullanıldığında ad-soyad, firma bilgisi, e-posta, hizmet tercihi, bütçe tercihi ve proje açıklaması işlenebilir. Form gönderimleri Formspree altyapısı üzerinden iletilir. Spam önleme amacıyla gizli honeypot alanı ve Formspree güvenlik kontrolleri kullanılabilir. Barındırma altyapısına bağlı olarak IP adresi, cihaz/tarayıcı bilgisi ve güvenlik günlükleri oluşabilir.</p><h3 id="wakewords-privacy">3. WakeWords Android uygulaması</h3><p><b>WakeWords</b> (Android paket adı: <code>com.wakewords.app</code>), İngilizce öğrenmeyi alarm deneyimiyle birleştiren bir mobil uygulamadır. Uygulamanın kullanılmasına bağlı olarak aşağıdaki veri kategorileri işlenebilir:</p><ul><li><b>Hesap ve oturum bilgileri:</b> E-posta adresi, kullanıcı adı ve kimlik doğrulama/oturum bilgileri. Giriş e-posta-parola veya desteklenen kullanıcı adı giriş akışıyla yapılabilir; parolanın kendisi uygulama geliştiricisi tarafından okunabilir biçimde görüntülenmek üzere tutulmaz.</li><li><b>Profil ve öğrenme verileri:</b> Kullanıcı adı, öğrenme seviyesi/tercihleri, öğrenme ilerlemesi, XP/puan, seri veya istatistikler ve liderlik tablosunda gösterilmesi amaçlanan profil bilgileri.</li><li><b>Alarm ve uygulama tercihleri:</b> Kullanıcının oluşturduğu alarm saatleri, alarm etkinlik tercihleri ve uygulamanın temel işlevlerini çalıştırmak için cihazda saklanan ayarlar.</li><li><b>Satın alma bilgileri:</b> Pro aboneliği veya tek seferlik Pro satın alımının durumunu doğrulamak, geri yüklemek ve uygulama özelliklerini sunmak için Google Play Billing üzerinden sağlanan satın alma/abonelik durumu bilgileri. Ödeme kartı bilgileri Luina Studio tarafından doğrudan alınmaz; ödeme işlemi Google Play tarafından yürütülür.</li><li><b>Teknik ve tanılama verileri:</b> Uygulama kararlılığı, oturum ve güvenlik işlemleri için hizmet altyapısının üretebildiği sınırlı teknik kayıtlar. Gerçek sürümde kullanılan tanılama/analitik araçları varsa sağlayıcıları ve kapsamları ayrıca açıklanmalıdır.</li></ul><h3>4. WakeWords izinleri ve cihaz erişimi</h3><p>Alarm işlevi için Android'in alarm/zamanlama ve bildirim mekanizmaları; cihazın işletim sistemi sürümüne ve uygulama yapılandırmasına bağlı olarak kesin alarm, bildirim, tam ekran alarm bildirimi veya yeniden başlatma sonrası alarmı geri kurma izinleri kullanılabilir. Bu izinler alarmı planlamak ve kullanıcıya zamanında göstermek amacıyla kullanılır. Uygulama, bu izinleri temel işlevleri dışında kullanmamalıdır. İzinleri cihaz ayarlarından yönetebilirsiniz; izinlerin kapatılması alarm işlevini sınırlayabilir.</p><h3>5. WakeWords altyapısı ve üçüncü taraf hizmetler</h3><p>WakeWords hesap, profil ve öğrenme verileri için Supabase tabanlı arka uç hizmetlerinden yararlanır. Bu kapsamda ilgili veriler, uygulamanın çalışması için Supabase altyapısında işlenebilir ve hizmetin altyapısına bağlı olarak yurt dışında bulunan sunucularda saklanabilir. Uygulama içi satın alma ve abonelik işlemleri Google Play Billing üzerinden yürütülür. Kullanılan hizmetlerin güncel alt işleyenleri, sunucu bölgeleri ve uluslararası aktarım mekanizmaları yayın öncesinde ilgili sağlayıcı belgeleriyle doğrulanmalıdır.</p><h3>6. Verilerin kullanım amaçları</h3><p>Veriler; hesap oluşturma ve oturum açma, alarm ve öğrenme özelliklerini sunma, ilerlemeyi cihazlar/oturumlar arasında senkronize etme (bu özellik etkinse), liderlik tablosunu çalıştırma, Pro erişimini yönetme, destek taleplerini yanıtlama, kötüye kullanımı önleme ve bilgi güvenliğini sağlama amaçlarıyla işlenebilir.</p><h3>7. Saklama, güvenlik ve hesap silme</h3><p>Veriler, ilgili özelliğin sunulması için gerekli süre boyunca ve hukuki yükümlülükler saklı kalmak üzere tutulmalıdır. Hesap silme veya kişisel veri talebi için uygulama içindeki mevcut hesap seçeneklerini kullanabilir ya da <a href="mailto:info@luinastudio.com.tr">info@luinastudio.com.tr</a> adresine kayıtlı e-posta adresinizden başvurabilirsiniz. Talebin doğrulanmasının ardından, silinmesi gereken hesap ve ilişkili veriler uygulanabilir yasal saklama yükümlülükleri saklı kalmak üzere silinir veya anonimleştirilir. Yedeklerdeki silinme, yedekleme döngüsüne göre gecikebilir.</p><h3>8. Çocukların gizliliği</h3><p>WakeWords'un hedef kitlesi ve yaş sınırı Google Play mağaza sayfasında belirtilen sınıflandırmaya göre değerlendirilmelidir. Ebeveyn/veli onayı gerektiren durumlarda ilgili mevzuata ve mağaza kurallarına uygun süreçler uygulanmalıdır. Çocuklardan bilerek gereğinden fazla kişisel veri toplanması amaçlanmaz.</p><h3>9. Hukuki sebepler ve veri aktarımı</h3><p>Veri kategorisine göre sözleşmenin kurulması veya ifası, hukuki yükümlülük, meşru menfaat ve gerektiğinde açık rıza hukuki sebeplerine dayanılabilir. Veriler; barındırma, kimlik doğrulama, form, uygulama mağazası ve ödeme hizmeti sağlayıcılarına, gerekli şartlar ve güvenlik önlemleri çerçevesinde aktarılabilir. Yurt dışına aktarım varsa KVKK'nın ilgili hükümlerine uygun mekanizma kurulmalıdır.</p><h3>10. Çerezler ve site tercihleri</h3><p>Web sitesi, temel tercihleri hatırlamak için yerel depolama kullanabilir. Analitik veya reklam çerezleri ancak gerekli bilgilendirme ve tercih mekanizması kurulduğunda etkinleştirilmelidir. WakeWords uygulamasının cihaz içi tercihleri, web sitesi çerezlerinden ayrı olarak değerlendirilir.</p><h3>11. İlgili kişi hakları</h3><p>KVKK kapsamındaki haklarınızı kullanmak için <a href="mailto:info@luinastudio.com.tr">info@luinastudio.com.tr</a> üzerinden başvurabilirsiniz. Başvuru usulü ve veri sorumlusu kimliği, yayın öncesinde gerçek işletme bilgileriyle tamamlanmalıdır.</p></div></section>
 
 <section class="legal" id="kvkk"><div class="container legal-content"><a class="back-home" href="#home">← Ana sayfaya dön</a><div class="eyebrow">Yasal Bilgilendirme</div><h2>KVKK Aydınlatma Metni</h2><p><b>İşletme/marka adı:</b> Luina Studio. <b>İletişim:</b> <a href="mailto:info@luinastudio.com.tr">info@luinastudio.com.tr</a>.</p><p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında iletişim formu üzerinden paylaşılan kişisel veriler hakkında bilgilendirme taslağıdır.</p><h3>1. İşlenen veri kategorileri</h3><p>Kimlik (ad-soyad), iletişim (e-posta), müşteri işlem (firma, hizmet tercihi, bütçe tercihi ve proje açıklaması) ve işlem güvenliği verileri, formun kullanımına ve teknik altyapıya göre işlenebilir.</p><h3>2. İşleme amaçları</h3><p>Talebin alınması ve değerlendirilmesi, teklif hazırlanması, başvuru sahibine dönüş yapılması, kayıtların güvenliğinin sağlanması ve hukuki yükümlülüklerin yerine getirilmesi.</p><h3>3. Hukuki sebepler</h3><p>Her amaç için uygun hukuki sebep veri sorumlusu tarafından somut olarak belirlenmelidir. Sözleşmenin kurulması veya ifası, hukuki yükümlülük, meşru menfaat ve gerekli durumlarda açık rıza değerlendirilebilir.</p><h3>4. Kişisel verilerin aktarılması</h3><p>Veriler, kullanılan barındırma, e-posta veya iletişim hizmeti sağlayıcılarına ve kanunen yetkili kurumlara, ilgili şartlar sağlandığında aktarılabilir. Sağlayıcı ve alıcı grupları gerçek sisteme göre açıklanmalıdır.</p><h3>5. Toplama yöntemi</h3><p>Veriler, web sitesindeki iletişim formu ve kullanıcının iletişim formu aracılığıyla elektronik ortamda elde edilebilir.</p><h3>6. İlgili kişi hakları ve başvuru</h3><p>Kanunun 11. maddesinde düzenlenen haklarınız için info@luinastudio.com.tr adresine e-posta göndererek, veri sorumlusunun belirlediği usule uygun başvuru yapabilirsiniz.</p></div></section>
 
@@ -446,6 +494,18 @@ body{background-image:radial-gradient(ellipse at 8% 8%,#ff8a3510,transparent 34%
 <div class="sticky-actions"><a class="btn btn-primary" href="#contact">Teklif Al</a><a class="btn btn-outline" id="quickContact" href="#contact">Proje Formu</a></div>
 <div class="cookie" id="cookie" role="dialog" aria-label="Çerez bilgilendirmesi"><p>Bu site tercihlerinizi hatırlamak için yerel depolama kullanabilir. Analitik veya reklam çerezleri etkinleştirilmeden önce gerekli bilgilendirme ve tercih mekanizması kurulmalıdır. <a href="#cookies">Çerez Politikası</a></p><div class="cookie-actions"><button class="btn btn-primary" id="cookieAccept" type="button">Kabul Et</button><button class="btn btn-outline" id="cookieReject" type="button">Reddet</button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite">Bilgilendirme</div>
+<div class="luina-modal" id="luinaModal" aria-hidden="true">
+ <div class="luina-modal-backdrop" data-modal-close></div>
+ <section class="luina-modal-panel" role="dialog" aria-modal="true" aria-labelledby="luinaModalTitle" aria-describedby="luinaModalMessage" tabindex="-1">
+  <button class="luina-modal-close" type="button" aria-label="Pencereyi kapat" data-modal-close>×</button>
+  <div class="luina-modal-symbol" id="luinaModalSymbol" aria-hidden="true">✓</div>
+  <div class="eyebrow">LUINA STUDIO</div>
+  <h2 id="luinaModalTitle">İşlem tamamlandı</h2>
+  <p id="luinaModalMessage">Mesajınız bize ulaştı.</p>
+  <button class="btn btn-primary" id="luinaModalOk" type="button">Tamam</button>
+ </section>
+</div>
+<button class="back-to-top" id="backToTop" type="button" aria-label="Sayfanın başına dön">↑</button>
 
 <script>
 /* Luina Apps Studio dosyasındaki mevcut Formspree form endpoint'i kullanılır. */
@@ -489,22 +549,29 @@ window.dispatchEvent(new Event("scroll"));
 
 const menuToggle = $("#menuToggle");
 const mobileMenu = $("#mobileMenu");
+const mobileMenuLinks = [...mobileMenu.querySelectorAll("a")];
+let menuWasOpen = false;
+function openMenu(){
+ mobileMenu.classList.add("open");
+ menuToggle.setAttribute("aria-expanded","true");
+ menuToggle.setAttribute("aria-label","Menüyü kapat");
+ document.body.classList.add("locked");
+ menuWasOpen = true;
+}
 function closeMenu(){
+ if(!menuWasOpen && !mobileMenu.classList.contains("open")) return;
  mobileMenu.classList.remove("open");
  menuToggle.setAttribute("aria-expanded","false");
  menuToggle.setAttribute("aria-label","Menüyü aç");
- menuToggle.textContent="☰";
  document.body.classList.remove("locked");
+ menuWasOpen = false;
 }
 menuToggle.addEventListener("click",()=>{
- const isOpen = mobileMenu.classList.toggle("open");
- menuToggle.setAttribute("aria-expanded",String(isOpen));
- menuToggle.setAttribute("aria-label",isOpen?"Menüyü kapat":"Menüyü aç");
- menuToggle.textContent=isOpen?"×":"☰";
- document.body.classList.toggle("locked",isOpen);
+ mobileMenu.classList.contains("open") ? closeMenu() : openMenu();
 });
-mobileMenu.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));
+mobileMenuLinks.forEach(link=>link.addEventListener("click",closeMenu));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu();});
+window.addEventListener("resize",()=>{if(window.innerWidth>780)closeMenu();},{passive:true});
 
 const legalIds = ["privacy","kvkk","terms","app-policy","cookies"];
 function route(){
@@ -534,43 +601,70 @@ function showToast(message){
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),3200);
 }
 
+const modal = $("#luinaModal");
+const modalPanel = modal.querySelector(".luina-modal-panel");
+let modalReturnFocus = null;
+function openLuinaModal({title,message,success=true}){
+ modalReturnFocus=document.activeElement;
+ $("#luinaModalTitle").textContent=title;
+ $("#luinaModalMessage").textContent=message;
+ $("#luinaModalSymbol").textContent=success?"✓":"!";
+ modalPanel.classList.toggle("is-error",!success);
+ modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("locked");
+ $("#luinaModalOk").focus();
+}
+function closeLuinaModal(){
+ modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.classList.remove("locked");
+ if(modalReturnFocus && typeof modalReturnFocus.focus==="function") modalReturnFocus.focus();
+}
+modal.querySelectorAll("[data-modal-close]").forEach(el=>el.addEventListener("click",closeLuinaModal));
+$("#luinaModalOk").addEventListener("click",closeLuinaModal);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))closeLuinaModal();});
+
 $("#contactForm").addEventListener("submit", async event=>{
  event.preventDefault();
  const form=event.currentTarget;
  const submitButton=form.querySelector('button[type="submit"]');
  const status=$("#formStatus");
  if(!form.reportValidity()) return;
- if(!$("#consent").checked){showToast("Lütfen KVKK bilgilendirmesini onaylayın.");return;}
- if(typeof grecaptcha === "undefined" || !grecaptcha.getResponse()){
-  showToast("Lütfen robot olmadığınızı doğrulayın.");
-  return;
+ if(!$("#consent").checked){
+  status.textContent="Lütfen KVKK bilgilendirmesini onaylayın.";status.style.color="#b42318";
+  openLuinaModal({title:"Bir adım kaldı",message:"Formu göndermeden önce KVKK bilgilendirmesini onaylamalısınız.",success:false});return;
  }
- const originalText=submitButton.innerHTML;
- submitButton.disabled=true;
- submitButton.textContent="Gönderiliyor…";
- status.textContent="";
+ // Honeypot: gerçek ziyaretçiler bu gizli alanı boş bırakır.
+ if(form.querySelector('[name="_gotcha"]').value.trim()) return;
+ const originalHTML=submitButton.innerHTML;
+ submitButton.disabled=true;submitButton.textContent="Gönderiliyor…";
+ status.textContent="Talebiniz güvenli şekilde iletiliyor…";status.style.color="#64748b";
  try{
-  const response=await fetch(LUINA_FORMSPREE_ENDPOINT,{
-   method:"POST",
-   body:new FormData(form),
-   headers:{"Accept":"application/json"}
-  });
-  if(!response.ok) throw new Error("Form gönderimi başarısız oldu.");
-  form.reset();
-  if(typeof grecaptcha!="undefined") grecaptcha.reset();
-  status.textContent="Talebiniz başarıyla gönderildi. En kısa sürede sizinle iletişime geçeceğiz.";
-  status.style.color="#16834a";
-  showToast("Proje talebiniz başarıyla gönderildi.");
+  const formData=new FormData(form);
+  formData.set("_subject","Luina Studio — Yeni proje talebi");
+  const response=await fetch(LUINA_FORMSPREE_ENDPOINT,{method:"POST",body:formData,headers:{"Accept":"application/json"}});
+  const rawResponse=await response.text();
+  let result={};try{result=rawResponse?JSON.parse(rawResponse):{};}catch(_parseError){}
+  if(!response.ok){
+   const detail=Array.isArray(result.errors)?result.errors.map(item=>item.message||item.code||item.field).filter(Boolean).join(" "):(result.error||result.message||"");
+   const messages={400:"Form bilgileri hatalı veya eksik. Alanları kontrol edip tekrar deneyin.",403:"Formspree isteği engelledi. Formun etkinliğini ve izin ayarlarını kontrol edin.",404:"Formspree formu bulunamadı. Form endpoint adresini kontrol edin.",422:"Gönderilen bilgiler doğrulanamadı. E-posta ve zorunlu alanları kontrol edin.",429:"Çok fazla gönderim yapıldı. Biraz bekleyip tekrar deneyin.",500:"Formspree sunucusunda geçici bir sorun var. Daha sonra tekrar deneyin."};
+   throw new Error((messages[response.status]||`Form gönderilemedi (HTTP ${response.status}).`)+(detail?` Ayrıntı: ${detail}`:""));
+  }
+  if(result.ok===false||(Array.isArray(result.errors)&&result.errors.length)) throw new Error((result.errors||[]).map(item=>item.message||item.code).filter(Boolean).join(" ")||"Formspree gönderimi kabul etmedi.");
+  form.reset();status.textContent="Talebiniz başarıyla gönderildi.";status.style.color="#16834a";
+  openLuinaModal({title:"Talebiniz bize ulaştı",message:"Mesajınız başarıyla gönderildi. Luina Studio ekibi talebinizi inceleyip en kısa sürede verdiğiniz e-posta adresinden sizinle iletişime geçecek.",success:true});
  }catch(error){
-  if(typeof grecaptcha!="undefined") grecaptcha.reset();
-  status.textContent="Mesajınız gönderilemedi. Lütfen tekrar deneyin.";
-  status.style.color="#b42318";
-  showToast("Gönderim başarısız. Lütfen tekrar deneyin.");
- }finally{
-  submitButton.disabled=false;
-  submitButton.innerHTML=originalText;
- }
+  const message=error instanceof TypeError?"Sunucuya bağlanılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.":(error.message||"Bilinmeyen bir hata oluştu.");
+  status.textContent=message;status.style.color="#b42318";
+  openLuinaModal({title:"Mesaj gönderilemedi",message,success:false});
+ }finally{submitButton.disabled=false;submitButton.innerHTML=originalHTML;}
 });
+
+// Sayfa deneyimi: header gölgesi ve başa dönme kontrolü.
+const backToTop=$("#backToTop");
+window.addEventListener("scroll",()=>{
+ const y=window.scrollY;
+ $(".site-header").classList.toggle("scrolled",y>12);
+ backToTop.classList.toggle("visible",y>650);
+},{passive:true});
+backToTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 </script>
 </body>
 </html>
