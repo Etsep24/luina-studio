@@ -301,9 +301,61 @@ input:focus,textarea:focus,select:focus{border-color:#ff9a55!important;box-shado
 .back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
 @media(max-width:650px){.luina-modal-panel{padding:38px 23px 26px;border-radius:25px}.back-to-top{right:14px;bottom:94px;width:46px;height:46px;border-radius:15px}.sticky-actions .btn{min-width:0;flex:1}}
 @media(prefers-reduced-motion:reduce){.luina-modal,.luina-modal-panel,.back-to-top{transition:none!important}}
+
+/* Meydan public pages: isolated from the existing Luina Studio homepage */
+body.meydan-mode{background:#fbf8f1}
+body.meydan-mode>:not(#meydanRoot){display:none!important}
+#meydanRoot{min-height:100vh;display:flex;flex-direction:column}
+#meydanRoot[hidden]{display:none!important}
+.meydan-header{height:88px;border-bottom:1px solid #e8e1d6;background:rgba(251,248,241,.92);display:flex;align-items:center}
+.meydan-header-inner,.meydan-footer-inner{width:min(1080px,calc(100% - 44px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.meydan-wordmark{font-size:29px;font-weight:850;letter-spacing:-1.5px;color:#211d18}
+.meydan-wordmark span{color:#ff7417}
+.meydan-header-link{font-size:14px;font-weight:750;color:#a94a0b}
+.meydan-main{width:min(900px,calc(100% - 44px));margin:0 auto;flex:1}
+.meydan-hero{min-height:590px;display:flex;flex-direction:column;justify-content:center;padding:75px 0}
+.meydan-kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:#a94a0b}
+.meydan-title{font-size:clamp(54px,10vw,92px);line-height:1;letter-spacing:-.075em;margin:22px 0}
+.meydan-description{font-size:clamp(19px,2.6vw,23px);line-height:1.65;color:#77736c;max-width:690px}
+.meydan-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.meydan-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 25px;border-radius:999px;font-weight:800;border:1px solid #211d18}
+.meydan-btn-primary{background:#211d18;color:white;border-color:#211d18}
+.meydan-btn-secondary{background:transparent;color:#211d18}
+.meydan-content{padding:64px 0 100px}
+.meydan-content h1{font-size:clamp(38px,6vw,58px);letter-spacing:-.06em;line-height:1.08;margin:22px 0}
+.meydan-content h2{font-size:22px;letter-spacing:-.03em;margin:34px 0 10px}
+.meydan-content p,.meydan-content li{font-size:16px;line-height:1.8;color:#5f5a52}
+.meydan-content a{color:#a94a0b;text-decoration:underline}
+.meydan-updated{font-size:13px!important;color:#8b857c!important}
+.meydan-footer{border-top:1px solid #e8e1d6;padding:25px 0;color:#77736c;font-size:13px}
+.meydan-footer-inner{flex-wrap:wrap}
+.meydan-footer-links{display:flex;gap:18px;flex-wrap:wrap}
+.meydan-footer a{text-decoration:underline}
+@media(max-width:600px){.meydan-header{height:76px}.meydan-wordmark{font-size:25px}.meydan-hero{min-height:540px;padding:55px 0}.meydan-content{padding:45px 0 75px}.meydan-footer-inner{align-items:flex-start;flex-direction:column}}
+
 </style>
 </head>
 <body>
+
+<div id="meydanRoot" hidden>
+  <header class="meydan-header">
+    <div class="meydan-header-inner">
+      <a class="meydan-wordmark" href="/meydan" aria-label="Meydan ana sayfa">Meydan<span>.</span></a>
+      <a class="meydan-header-link" href="/login">Giriş Yap</a>
+    </div>
+  </header>
+  <main class="meydan-main" id="meydanView"></main>
+  <footer class="meydan-footer">
+    <div class="meydan-footer-inner">
+      <span>© <span id="meydanYear"></span> Meydan · Luina Studio</span>
+      <nav class="meydan-footer-links" aria-label="Yasal bağlantılar">
+        <a href="/meydan/privacy">Gizlilik Politikası</a>
+        <a href="/meydan/terms">Kullanım Koşulları</a>
+      </nav>
+    </div>
+  </footer>
+</div>
+
 <a class="skip" href="#mainContent">İçeriğe geç</a>
 <header class="site-header">
  <div class="container header-inner">
@@ -575,11 +627,90 @@ window.addEventListener("resize",()=>{if(window.innerWidth>780)closeMenu();},{pa
 
 const legalIds = ["privacy","kvkk","terms","app-policy","cookies"];
 function route(){
+ if(renderMeydanRoute()) return;
  const hash = location.hash.replace("#","");
  const legalPage = legalIds.includes(hash);
  $("#mainContent").style.display = legalPage ? "none" : "block";
  $$(".legal").forEach(section=>section.classList.toggle("active",section.id===hash));
  if(legalPage) window.scrollTo({top:0,behavior:"instant"});
+}
+
+function renderMeydanRoute(){
+ const path = location.pathname.replace(/\/+$/,"") || "/";
+ const pages = {
+  "/meydan": {
+   title:"Meydan",
+   description:"Meydan'a hoş geldiniz. Giriş yaparak devam edin.",
+   html:`<section class="meydan-hero">
+    <div class="meydan-kicker">Luina Studio tarafından</div>
+    <h1 class="meydan-title">Meydan</h1>
+    <p class="meydan-description">Fikirlerin, insanların ve paylaşımların buluştuğu dijital alan. Meydan'a katılmak için hesabınla giriş yap.</p>
+    <div class="meydan-actions"><a class="meydan-btn meydan-btn-primary" href="/login">Giriş Yap / Başla <span aria-hidden="true">&nbsp;↗</span></a></div>
+   </section>`
+  },
+  "/meydan/privacy": {
+   title:"Gizlilik Politikası — Meydan",
+   description:"Meydan uygulamasının gizlilik politikası ve Google ile giriş sırasında kullanılan veriler hakkında bilgi.",
+   html:`<article class="meydan-content">
+    <div class="meydan-kicker">Meydan · Yasal Bilgilendirme</div>
+    <h1>Gizlilik Politikası</h1>
+    <p class="meydan-updated">Son güncelleme: 17 Aralık 2026</p>
+    <p>Bu Gizlilik Politikası, Luina Studio tarafından sunulan <strong>Meydan</strong> uygulamasında kişisel verilerin nasıl kullanıldığını açıklar.</p>
+    <h2>1. Uygulama ve veri sorumlusu</h2>
+    <p>Meydan, Luina Studio tarafından geliştirilip sunulmaktadır. Gizlilikle ilgili sorularınız ve veri talepleriniz için <a href="mailto:destek-eposta@luinastudio.com.tr">destek-eposta@luinastudio.com.tr</a> adresinden bize ulaşabilirsiniz.</p>
+    <h2>2. Google ile giriş kapsamında alınan bilgiler</h2>
+    <p>Google ile giriş yöntemini kullandığınızda, Google tarafından izin verdiğiniz temel profil bilgileri alınabilir: adınız, e-posta adresiniz ve profil fotoğrafınız.</p>
+    <h2>3. Bilgilerin kullanım amaçları</h2>
+    <p>Bu bilgiler yalnızca Meydan hesabınızı oluşturmak ve doğrulamak, oturum açmanızı sağlamak ve uygulamanın temel özelliklerini sunmak için kullanılır. Bilgileriniz satılmaz ve reklam amacıyla üçüncü taraflarla paylaşılmaz.</p>
+    <h2>4. Saklama ve hizmet sağlayıcı</h2>
+    <p>Hesap ve ilgili uygulama verileri, uygulamanın altyapı sağlayıcısı Supabase üzerinde saklanır ve işlenir. Verilere erişim, uygulamanın çalışması için gerekli işlemlerle sınırlandırılır.</p>
+    <h2>5. Verilerin silinmesi</h2>
+    <p>Hesabınızın ve kişisel verilerinizin silinmesini talep etmek için <a href="mailto:destek-eposta@luinastudio.com.tr">destek-eposta@luinastudio.com.tr</a> adresine başvurabilirsiniz. Talebiniz doğrulanarak yürürlükteki yükümlülükler çerçevesinde işleme alınır.</p>
+    <h2>6. Google API Services User Data Policy</h2>
+    <p>Meydan'ın Google API'lerinden aldığı bilgilerin kullanımı, aktarımı ve korunması Google API Services User Data Policy'nin <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Sınırlı Kullanım (Limited Use) şartları</a> dahil olmak üzere ilgili gerekliliklere uygun şekilde yürütülür.</p>
+    <h2>7. Politika değişiklikleri</h2>
+    <p>Bu politika güncellendiğinde yeni sürüm bu sayfada yayımlanır. Uygulamayı kullanmaya devam etmeden önce güncel metni incelemenizi öneririz.</p>
+   </article>`
+  },
+  "/meydan/terms": {
+   title:"Kullanım Koşulları — Meydan",
+   description:"Meydan uygulamasının kullanım koşulları.",
+   html:`<article class="meydan-content">
+    <div class="meydan-kicker">Meydan · Yasal Bilgilendirme</div>
+    <h1>Kullanım Koşulları</h1>
+    <p class="meydan-updated">Son güncelleme: 17 Aralık 2026</p>
+    <p>Bu koşullar, Luina Studio tarafından sunulan Meydan uygulamasına erişiminizi ve uygulamayı kullanımınızı düzenler. Meydan'a erişerek bu koşulları kabul etmiş olursunuz.</p>
+    <h2>1. Hizmetin kapsamı</h2>
+    <p>Meydan, kullanıcılarına uygulama içerisinde sunulan dijital özelliklere erişim sağlayan bir hizmettir. Özellikler zaman içinde güncellenebilir, değiştirilebilir veya geçici olarak kullanılamaz hale gelebilir.</p>
+    <h2>2. Hesap ve kullanıcı sorumluluğu</h2>
+    <p>Hesap oluştururken doğru ve güncel bilgi sağlamalısınız. Hesabınızın güvenliğini korumak ve hesabınız üzerinden gerçekleştirilen işlemlerden sorumlu olmak size aittir. Hesabınızın yetkisiz kullanıldığını düşünüyorsanız destek ekibine bildirin.</p>
+    <h2>3. Kabul edilebilir kullanım</h2>
+    <p>Uygulamayı yürürlükteki mevzuata ve başkalarının haklarına uygun şekilde kullanmalısınız. Hukuka aykırı, yanıltıcı, taciz edici veya başkalarının güvenliğini ve hizmetin işleyişini tehlikeye atan faaliyetlerde bulunamazsınız. Hizmete yetkisiz erişmeye veya hizmeti aksatmaya çalışamazsınız.</p>
+    <h2>4. Fikri mülkiyet</h2>
+    <p>Meydan'ın yazılımı, tasarımı, markası ve uygulamaya ait içerikler, ilgili hak sahiplerine aittir. Önceden yazılı izin alınmadan bunlar kopyalanamaz, dağıtılamaz veya ticari amaçla kullanılamaz. Kullanıcıların kendi içerikleri üzerindeki hakları saklıdır.</p>
+    <h2>5. Hizmetin sınırlandırılması</h2>
+    <p>Bu koşulların ihlali, güvenlik riski veya hukuki zorunluluk halinde erişim, gerekli ve ölçülü şekilde sınırlandırılabilir. Hizmette önemli değişiklikler yapılması halinde uygun bilgilendirme sağlanır.</p>
+    <h2>6. Hesabın kapatılması ve destek</h2>
+    <p>Hesabınızın kapatılmasını veya verilerinizin silinmesini talep etmek için <a href="mailto:destek-eposta@luinastudio.com.tr">destek-eposta@luinastudio.com.tr</a> adresine yazabilirsiniz.</p>
+    <h2>7. Koşullardaki değişiklikler</h2>
+    <p>Bu koşullar gerektiğinde güncellenebilir. Güncel metin bu sayfada yayımlanır ve yayımlandığı tarihten itibaren geçerli olur.</p>
+    <h2>8. İletişim</h2>
+    <p>Sorularınız için <a href="mailto:destek-eposta@luinastudio.com.tr">destek-eposta@luinastudio.com.tr</a> adresinden Luina Studio ile iletişime geçebilirsiniz.</p>
+   </article>`
+  }
+ };
+ const page = pages[path];
+ const root = document.getElementById("meydanRoot");
+ if(!page){document.body.classList.remove("meydan-mode");root.hidden=true;return false;}
+ document.body.classList.add("meydan-mode");
+ root.hidden=false;
+ document.getElementById("meydanView").innerHTML=page.html;
+ document.getElementById("meydanYear").textContent=new Date().getFullYear();
+ document.title=page.title;
+ const description=document.querySelector('meta[name="description"]');
+ if(description) description.setAttribute("content",page.description);
+ window.scrollTo({top:0,behavior:"instant"});
+ return true;
 }
 window.addEventListener("hashchange",route);
 route();
