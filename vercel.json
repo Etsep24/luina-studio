@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/meydan",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/meydan/privacy",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/meydan/terms",
+      "destination": "/index.html"
+    }
+  ]
+}
